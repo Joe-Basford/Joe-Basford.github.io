@@ -1,0 +1,10 @@
+<li><div class="title">{% if include.paper.paperurl %}<a href="{{ include.paper.paperurl | escape }}" target="_blank" rel="noopener">{{ include.paper.title | escape }}</a>{% else %}{{ include.paper.title | escape }}{% endif %}{% if include.newest %}<span class="new">new!</span>{% endif %}</div>
+{% include joe-coauthors.html paper=include.paper %}
+{% if include.paper.category != "wip" %}<div class="row-links">
+{% if include.paper.date %}<span class="date">{{ include.paper.date | date: "%b %Y" }}</span>{% endif %}
+{% if include.paper.paperurl %}<a href="{{ include.paper.paperurl | escape }}" target="_blank" rel="noopener">[pdf]</a>{% endif %}
+{% if include.paper.supplementurl %}<a href="{{ include.paper.supplementurl | escape }}" target="_blank" rel="noopener">[supplement]</a>{% endif %}
+{% if include.paper.slidesurl %}<a href="{{ include.paper.slidesurl | escape }}">[slides]</a>{% endif %}
+{% if include.paper.extract %}<details><summary>Abstract</summary><p>{{ include.paper.extract | escape }}</p></details>{% endif %}
+</div>{% endif %}
+{% if include.paper.presentations %}<p class="meta">Presented at: {{ include.paper.presentations | escape }}</p>{% endif %}</li>

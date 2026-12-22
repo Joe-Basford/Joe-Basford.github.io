@@ -1,0 +1,4 @@
+<div class="title"><a href="{{ include.paper.paperurl | remove: 'chrome-extension://efaidnbmnnnibpcajpcglclefindmkaj/' | escape }}">{{ include.paper.title | escape }}</a> {% if include.paper.pub %}<span class="date">({{ include.paper.pub | escape }})</span>{% endif %}</div>
+{% if include.paper.authors %}<div class="authors">by {{ include.paper.authors | escape }}</div>{% endif %}
+<div class="meta">{{ include.paper.date | date: "%d %B %Y" }}{% if include.paper.time %} · {{ include.paper.time | escape }}{% endif %}{% if include.paper.venue %} · {{ include.paper.venue | escape }}{% endif %}{% if include.paper.presenter %}<br>Presenter: {{ include.paper.presenter | escape }}{% endif %}</div>
+<div class="row-links">{% if include.paper.slidesurl %}<a href="{{ include.paper.slidesurl | escape }}">[slides]</a>{% endif %}{% if include.paper.extract %}<details><summary>Abstract</summary><p>{{ include.paper.extract | escape }}</p></details>{% endif %}</div>

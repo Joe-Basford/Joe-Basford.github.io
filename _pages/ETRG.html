@@ -1,28 +1,11 @@
 ---
-layout: archive
-title: "LSE Economic Theory Reading Group"
+layout: joe
+title: LSE Economic Theory Reading Group
 permalink: /ET-Reading-Group/
-author_profile: true
 ---
-
-Welcome to the webpage for the economic theory reading group at LSE. Here you can find a list of future and past papers we will/have covered in the group, along with links to the papers and slides from the presentations.
-
-<hr>
-
-<h2> Upcoming </h2>
-
-{% for post in site.ETRG %}
-{% if post.period == 'Upcoming' %}
-  {% include archive-single-talk.html %}
-{% endif %}
-{% endfor %}
-
-<hr>
-
-<h2> Past </h2>
-
-{% for post in site.ETRG reversed %}
-{% if post.period == 'Past' %}
-  {% include archive-single-talk.html %}
-{% endif %}
-{% endfor %}
+<div class="subpage"><h1>LSE Economic Theory Reading Group</h1>
+<p>Welcome to the webpage for the economic theory reading group at LSE. Here you can find future and past papers covered in the group, along with links to the papers and presentation slides.</p>
+<h2>Upcoming</h2>{% assign upcoming = site.ETRG | where: "period", "Upcoming" | sort: "date" %}
+{% if upcoming.size > 0 %}<ul class="papers">{% for paper in upcoming %}<li>{% include joe-reading.html paper=paper %}</li>{% endfor %}</ul>{% else %}<p>No upcoming papers listed.</p>{% endif %}
+<h2>Past</h2>{% assign past = site.ETRG | where: "period", "Past" | sort: "date" | reverse %}
+<ul class="papers">{% for paper in past %}<li>{% include joe-reading.html paper=paper %}</li>{% endfor %}</ul></div>

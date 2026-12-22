@@ -1,0 +1,8 @@
+{% assign working = site.publications | where: "category", "working_papers" | sort: "date" | reverse %}
+<section class="section" id="papers"><h2>Working papers</h2><ul class="papers">
+{% for paper in working %}{% include joe-paper.html paper=paper newest=forloop.first %}{% endfor %}
+</ul></section>
+{% assign wip = site.publications | where: "category", "wip" | sort: "date" | reverse %}
+<section class="section wip" id="wip"><h2>Works in progress</h2><ul class="papers">
+{% for paper in wip %}{% include joe-paper.html paper=paper %}{% endfor %}
+</ul></section>

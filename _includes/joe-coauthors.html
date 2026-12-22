@@ -1,0 +1,1 @@
+{% if include.paper.coauthorsurls %}<div class="authors">with {% for author in include.paper.coauthorsurls %}<a href="{{ author.url | escape }}">{{ author.name | escape }}</a>{% unless forloop.last %}{% if forloop.rindex == 2 %} and {% else %}, {% endif %}{% endunless %}{% endfor %}</div>{% endif %}

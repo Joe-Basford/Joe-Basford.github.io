@@ -1,37 +1,8 @@
 ---
-layout: archive
-title: "Sitemap"
+layout: joe
+title: Sitemap
 permalink: /sitemap/
-author_profile: true
 ---
-
-{% include base_path %}
-
-A list of all the posts and pages found on the site. For you robots out there, there is an [XML version]({{ base_path }}/sitemap.xml) available for digesting as well.
-
-<h2>Pages</h2>
-{% for post in site.pages %}
-  {% include archive-single.html %}
-{% endfor %}
-
-<h2>Posts</h2>
-{% for post in site.posts %}
-  {% include archive-single.html %}
-{% endfor %}
-
-{% capture written_label %}'None'{% endcapture %}
-
-{% for collection in site.collections %}
-{% unless collection.output == false or collection.label == "posts" %}
-  {% capture label %}{{ collection.label }}{% endcapture %}
-  {% if label != written_label %}
-  <h2>{{ label }}</h2>
-  {% capture written_label %}{{ label }}{% endcapture %}
-  {% endif %}
-{% endunless %}
-{% for post in collection.docs %}
-  {% unless collection.output == false or collection.label == "posts" %}
-  {% include archive-single.html %}
-  {% endunless %}
-{% endfor %}
-{% endfor %}
+<div class="subpage"><h1>Sitemap</h1><h2>Pages</h2><ul class="plain-list"><li><a href="/">Home</a></li><li><a href="/research/">Research</a></li><li><a href="/Teaching/">Teaching</a></li><li><a href="/ET-Reading-Group/">Reading group</a></li><li><a href="/cv/">CV</a></li><li><a href="/sitemap.xml">XML sitemap</a></li></ul>
+<h2>Research</h2><ul class="plain-list">{% for paper in site.publications %}<li><a href="{{ paper.url }}">{{ paper.title | escape }}</a></li>{% endfor %}</ul>
+<h2>Reading group</h2><ul class="plain-list">{% for paper in site.ETRG %}<li><a href="{{ paper.url }}">{{ paper.title | escape }}</a></li>{% endfor %}</ul></div>
